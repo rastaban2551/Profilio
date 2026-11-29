@@ -78,5 +78,5 @@ export default function ProfileNote() {
       window.removeEventListener('section-view',change);
     };
   },[]);
-  return <><video ref={videoRef} hidden muted playsInline preload="auto" src="/media/profile-writing.webm"/><canvas ref={canvasRef} hidden role="img" aria-label="这是我！箭头指向合影左侧的赵天瑞" style={{position:'absolute',left:0,pointerEvents:'none',maxWidth:'none',zIndex:2}}/></>;
+  return <><video ref={videoRef} hidden muted playsInline preload="none" src="/media/profile-writing.webm"/><canvas ref={canvasRef} hidden role="img" aria-label="这是我！箭头指向合影左侧的赵天瑞" style={{position:'absolute',left:0,pointerEvents:'none',maxWidth:'none',zIndex:2}}/></>;
 }

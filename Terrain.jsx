@@ -8,6 +8,11 @@ const tau=2*Math.PI;
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const mix=(a,b,t)=>a+(b-a)*t;
 
+function impact(body,nx,ny,speed){
+  body.compression=clamp(.12+speed/2400,.12,.36);
+  body.impactAngle=Math.atan2(ny,nx)*180/Math.PI;
+}
+
 // An elastic normal impulse leaves tangential velocity unchanged. Mass follows icon area.
 function collide(a,b){
   const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy),gap=a.r+b.r-d;
@@ -20,6 +25,7 @@ function collide(a,b){
   const impulse=-2*approach/(ia+ib);
   a.vx-=impulse*nx*ia;a.vy-=impulse*ny*ia;
   b.vx+=impulse*nx*ib;b.vy+=impulse*ny*ib;
+  impact(a,nx,ny,-approach);impact(b,nx,ny,-approach);
   a.coast=b.coast=.48;
 }
 
@@ -40,7 +46,7 @@ export default function Terrain(){
     const calm=matchMedia('(prefers-reduced-motion: reduce)');
     const bodies=specs.map(([ratio,speed],i)=>{
       const angle=Math.random()*tau;
-      return {ratio,speed,x:NaN,y:0,vx:speed*Math.cos(angle),vy:speed*Math.sin(angle),angle:i*34,spin:20,spinTime:0,coast:0};
+      return {ratio,speed,x:NaN,y:0,vx:speed*Math.cos(angle),vy:speed*Math.sin(angle),angle:i*34,spin:20,spinTime:0,coast:0,compression:0,impactAngle:0,kickDelay:0};
     });
     // Separate cycle lengths keep the three pulses from rising and falling together.
     marks.forEach((mark,i)=>{
@@ -74,6 +80,19 @@ export default function Terrain(){
       });
     }
     function steer(b,dt){
+      b.compression*=Math.exp(-dt*10);
+      b.kickDelay=Math.max(0,b.kickDelay-dt);
+      if(pointer && b.kickDelay===0){
+        const dx=b.x-pointer.x,dy=b.y-pointer.y,distance=Math.hypot(dx,dy);
+        if(distance<b.r+42){
+          const heading=distance>.01?Math.atan2(dy,dx):Math.atan2(b.vy,b.vx);
+          const nx=Math.cos(heading),ny=Math.sin(heading);
+          const launch=Math.min(1350,Math.min(bounds.w,bounds.h)*.85+b.speed*2);
+          b.vx=nx*launch;b.vy=ny*launch;
+          b.coast=.23;b.kickDelay=.48;
+          impact(b,nx,ny,launch);
+        }
+      }
       const current=Math.atan2(b.vy,b.vx);let dir=current;
       if(b.coast<=0){
         dir=map.tangent(b.x,b.y);
@@ -98,7 +117,7 @@ export default function Terrain(){
       if(x===b.x&&y===b.y)return;
       const dx=b.x-x,dy=b.y-y,d=Math.hypot(dx,dy),nx=dx/d,ny=dy/d;
       const inward=b.vx*nx+b.vy*ny;
-      if(inward<0){b.vx-=2*inward*nx;b.vy-=2*inward*ny}
+      if(inward<0){impact(b,nx,ny,-inward);b.vx-=2*inward*nx;b.vy-=2*inward*ny}
       const tx=bounds.w/2-b.x,ty=bounds.h/2-b.y,len=Math.hypot(tx,ty)||1;
       b.vx+=.4*b.speed*tx/len;b.vy+=.4*b.speed*ty/len;
       const dot=b.vx*nx+b.vy*ny;
@@ -112,7 +131,9 @@ export default function Terrain(){
         const onHome=mount.parentNode===hero,radius=p.size*.595;
         m.classList.toggle('subdued',onHome&&p.x-radius<bounds.right&&p.y+radius>bounds.top);
         m.style.width=p.size+'px';m.style.opacity=p.opacity;
-        m.style.transform='translate('+p.x+'px,'+p.y+'px) translate(-50%,-50%) rotate('+p.angle+'deg)';
+        const body=bodies[i], squash=onHome&&!trip&&!calm.matches?body.compression:0;
+        const axis=body.impactAngle;
+        m.style.transform=`translate(${p.x}px,${p.y}px) translate(-50%,-50%) rotate(${axis}deg) scale(${1-squash},${1+squash*.65}) rotate(${p.angle-axis}deg)`;
       });
     }
     function request(){if(!raf&&!disposed)raf=requestAnimationFrame(draw)}
@@ -136,6 +157,7 @@ export default function Terrain(){
     }
     function switchPage(next){
       if(away===next)return;
+      pointer=null;
       const from=trip?poses:(away?getDocks():bodies.map(free));
       el.classList.toggle('leavingHome',next);
       away=next;trip={from,start:performance.now()};

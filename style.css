@@ -61,7 +61,7 @@ body{overflow-x:clip}
 .strengthNotes h3,.interests h3,.toolTitle{font-size:clamp(19px,1.6vw,28px)}
 .strengthNotes p,.software dd{color:var(--mut);line-height:1.7;margin:7px 0 0}
 .photoWindow{overflow:hidden;margin-top:12px;background:#101618}
-.photoTrack{display:flex;transition:transform .65s cubic-bezier(.2,.7,.2,1)}
+.photoTrack{display:grid;grid-auto-flow:column;grid-auto-columns:100%;width:100%;transition:transform .65s cubic-bezier(.2,.7,.2,1)}
 .photoTrack img{width:100%;flex:0 0 100%;min-width:0;aspect-ratio:4/3;object-fit:cover}
 .photoTools{display:flex;align-items:center;gap:10px;padding:12px 0}.photoTools strong{margin-right:auto;color:var(--a)}
 .photoTools button,.genres button{background:transparent;border:0;color:var(--mut);padding:6px}.photoTools button:hover,.genres button:hover{color:white}
@@ -320,3 +320,5 @@ html[data-section="home"] .pageDial,.xInFlight .pageDial,.xInFlight .topSignal{v
 @media(max-width:680px){.casePage #prototype .guidianPhones .aexsPhotos{gap:8px}.casePage #prototype .guidianPhones figure{width:calc((100% - 16px)/3)}}
 .shuangTitleLogo{display:block;width:min(3.2em,72vw);height:auto}
 .workEmotion,.casePage .caseEmotion{color:var(--a)}.casePage .caseEmotion{font-size:clamp(20px,2vw,32px)}.casePage .emotionThought{max-width:52em;line-height:1.8;margin:10px 0 26px}.project .emotionPreview{display:none;color:#fff;margin:8px 0 0;line-height:1.45}.project:is(:hover,:focus-visible) .emotionPreview{display:block}.project:is(:hover,:focus-visible) div{background:linear-gradient(transparent,#030709 48%)}@media(hover:none){.project .emotionPreview{display:block}.project div{background:linear-gradient(transparent,#030709 48%)}}
+
+#home .movingXs .xLight{filter:drop-shadow(0 0 2px #50e9fa) drop-shadow(0 0 5px #00c5db99)}

@@ -7,12 +7,12 @@ function Chapter({index,title,copy,children}){
  return <section className="aexsChapter" id={id}><div className="aexsCopy"><div><small>{label}</small><h2>{title}</h2></div><div>{copy}</div></div>{children}</section>
 }
 function Gallery({images}){
- return <div className={'aexsPhotos photos'+(images.length===2?2:3)}>{images.map(([file,caption])=><figure key={file}><a href={folder+file} target="_blank" rel="noreferrer"><img loading="lazy" src={folder+file} alt={caption}/></a><figcaption>{caption}</figcaption></figure>)}</div>
+ return <div className={'aexsPhotos photos'+(images.length===2?2:3)}>{images.map(([file,caption])=><figure key={file}><a href={folder+file} target="_blank" rel="noreferrer"><img loading="lazy" decoding="async" src={folder+file.replace(/\.[^.]+$/,'.webp')} alt={caption}/></a><figcaption>{caption}</figcaption></figure>)}</div>
 }
 export default function GuidianCase(){
  const [local,setLocal]=useState(false);
  return <><p className="aexsIntro">进了正确的车站，仍可能在换乘路口走错，或登上开往另一方向的车厢。GUIDIAN 将一次出行拆成<strong>站外、入站、站内</strong>三个阶段，把导航细化到<strong>下一个路口和目标车厢</strong>。</p>
- <img className="caseCover" src={folder+'image26.png'} alt="列车、候车乘客与站台的轴测场景"/>
+ <img className="caseCover" fetchPriority="high" src={folder+'image26.webp'} alt="列车、候车乘客与站台的轴测场景"/>
  <nav className="aexsIndex">{chapters.map(([id,name])=><a key={id} href={'#'+id}>{name}</a>)}</nav>
  <Chapter index={0} title="地上有箭头，为什么还会走错？" copy={<><p>站内实拍记录了彩色地贴、检票设备和站台边缘的标线。旅客要把<strong>脚下的箭头</strong>与<strong>票面上的目的地</strong>对应起来，还要在人流中判断何时转向。</p><p>调研把困难归纳为读票、辨路和带行李换乘。第一次来访的人尤其需要知道，眼前的闸口是否通往自己的线路，以及进站后还要走多远。</p></>}>
  <Gallery images={[[ 'image7.jpeg','线路颜色和箭头集中在脚下'],['image8.jpeg','进站时面对的检票设备'],['image9.png','人流穿过地面导向带']]}/></Chapter>

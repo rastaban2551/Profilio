@@ -17,7 +17,7 @@ const tools=[
  ['SOLIDWORKS','零件结构与装配关系'],['KeyShot','产品材质、灯光与渲染']
 ];
 export function Strengths({Heading}){
- return <section id="skills" className="wrap" tabIndex={0} aria-label="能力优势"><div className="practiceSheet"><Heading en="Practice">能力优势</Heading><div className="practiceLayout"><div className="strengthNotes">{strengths.map(([name,text])=><article key={name}><h3>{name}</h3><p>{text}</p></article>)}</div><AlbumCovers/></div><h3 className="toolTitle"><i className="pageRail" aria-hidden="true"/>软件技能</h3><dl className="software">{tools.map(([name,text],index)=><div key={name}><dt><img className="toolIcon" src={'/media/software-'+index+'.png'} alt=""/>{name}</dt><dd>{text}</dd></div>)}</dl></div></section>
+ return <section id="skills" className="wrap" tabIndex={0} aria-label="能力优势"><div className="practiceSheet"><Heading en="Practice">能力优势</Heading><div className="practiceLayout"><div className="strengthNotes">{strengths.map(([name,text])=><article key={name}><h3>{name}</h3><p>{text}</p></article>)}</div><AlbumCovers/></div><h3 className="toolTitle"><i className="pageRail" aria-hidden="true"/>软件技能</h3><dl className="software">{tools.map(([name,text],index)=><div key={name}><dt><img loading="lazy" className="toolIcon" src={'/media/software-'+index+'.png'} alt=""/>{name}</dt><dd>{text}</dd></div>)}</dl></div></section>
 }
 
 const steamURL='https://steamcommunity.com/profiles/76561198899775338/';
@@ -59,7 +59,7 @@ export function Games({Heading}){
      </div></article>)}
    </div><ArcControl active={active} count={entries.length} select={i=>{const el=list.current,row=el.children[i];el.scrollTo({top:row.offsetTop+(row.offsetHeight-el.clientHeight)/2,behavior:"instant"})}}/></div></div>
    <div className="gameSources"><a href={steamURL} target="_blank" rel="noreferrer">Steam 个人主页</a></div>
-   <dialog className="nameCard" ref={dialog} aria-label={card.games[0]+'玩家名片'} onClick={e=>{if(e.target===dialog.current)dialog.current.close()}}><button className="close" onClick={()=>dialog.current.close()}>关闭 ×</button><img src={'/media/game-card-'+card.card+'.webp'} alt={card.games[0]+'玩家名片'}/></dialog>
+   <dialog className="nameCard" ref={dialog} aria-label={card.games[0]+'玩家名片'} onClick={e=>{if(e.target===dialog.current)dialog.current.close()}}><button className="close" onClick={()=>dialog.current.close()}>关闭 ×</button><img loading="lazy" src={'/media/game-card-'+card.card+'.webp'} alt={card.games[0]+'玩家名片'}/></dialog>
  </section>
 }
 

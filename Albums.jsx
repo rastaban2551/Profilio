@@ -31,7 +31,7 @@ export function AlbumCovers(){
   <div className="photoWindow" onPointerMove={press} onPointerLeave={e=>e.currentTarget.removeAttribute('style')}><div className="photoTrack" style={{transform:'translateX(-'+index*100+'%)'}}>
    {slides.map((a,i)=>{
     const cover=a.photos.find(p=>p.name==='头图')||a.photos.find(p=>p.name.startsWith('头图'))||a.photos[0];
-    return <a key={a.name} href={'/albums/'+encodeURIComponent(a.name)} tabIndex={i===index?0:-1} aria-hidden={i!==index}><img src={image(a,cover,1800)} loading="lazy" alt={'查看'+a.name+'相册'}/></a>
+    return <a key={a.name} href={'/albums/'+encodeURIComponent(a.name)} tabIndex={i===index?0:-1} aria-hidden={i!==index}><img src={image(a,cover,480)} srcSet={image(a,cover,480)+" 480w, "+image(a,cover,1800)+" 1800w"} sizes="(max-width: 760px) 90vw, 36vw" decoding="async" loading="lazy" alt={'查看'+a.name+'相册'}/></a>
    })}
   </div></div>
   <div className="photoTools"><strong>{slides[index].name}</strong><button onClick={()=>setIndex((index+slides.length-1)%slides.length)}>上一张</button><button onClick={()=>setPlaying(!playing)}>{playing?'暂停':'播放'}</button><button onClick={()=>setIndex((index+1)%slides.length)}>下一张</button></div>
@@ -51,7 +51,7 @@ export function AlbumPage({album}){
  const [photos]=useState(()=>selectPhotos(album)),[selected,setSelected]=useState(null),dialog=useRef(null);
  const named=['展会','音乐'].includes(album.name);
  function label(p){return album.name === '展会' ? (p.group || album.name) : (p.caption ?? p.name)}
- return <main className="albumPage wrap"><a href="/#skills">← 返回个人爱好</a><h1>{album.name}</h1><div className="photoFloor">{photos.map((p,i)=><button key={p.id} aria-label={'放大 '+(named?label(p):album.name+'照片 '+(i+1))} style={{'--angle':((i*17+3)%21-10)+'deg','--offset':((i*19)%28-10)+'px','--delay':Math.min(i*35,520)+'ms'}} onClick={()=>{setSelected(p);dialog.current.showModal()}}><img loading="lazy" src={image(album,p,480)} alt=""/>{named&&<span>{label(p)}</span>}</button>)}</div>
+ return <main className="albumPage wrap"><a href="/#skills">← 返回个人爱好</a><h1>{album.name}</h1><div className="photoFloor" style={{"--columns": Math.min(5, Math.max(1, Math.ceil(photos.length / 2)))}}>{photos.map((p,i)=><button key={p.id} aria-label={'放大 '+(named?label(p):album.name+'照片 '+(i+1))} style={{'--angle':((i*17+3)%21-10)+'deg','--offset':((i*19)%28-10)+'px','--delay':Math.min(i*35,520)+'ms'}} onClick={()=>{setSelected(p);dialog.current.showModal()}}><img loading={i<5?"eager":"lazy"} decoding="async" src={image(album,p,480)} alt=""/>{named&&<span>{label(p)}</span>}</button>)}</div>
  <dialog ref={dialog} className="albumLightbox" aria-label="照片大图" onClick={e=>{if(e.target===dialog.current)dialog.current.close()}}><button autoFocus onClick={()=>dialog.current.close()}>关闭 ×</button>{selected&&<figure><img src={image(album,selected,1800)} alt={label(selected)}/>{named&&<figcaption>{label(selected)}</figcaption>}</figure>}</dialog></main>
 }
 
