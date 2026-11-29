@@ -30,7 +30,6 @@ function App(){usePageMotion();return <>
 <section id="contact" className="closing"><div className="wrap"><small>Contact</small><h2>联系我<span className="contactDot">.</span></h2><a className="email" href="mailto:2312066041@qq.com">2312066041@qq.com</a><p><a href="tel:19560487274">195 6048 7274</a></p><footer>赵天瑞 · 交互与概念设计<a href="#home">回到顶部</a></footer></div></section></main>
 </>}
 const project=works.find(w=>location.pathname.replace(/\/$/,'')==='/projects/'+w[0]);
-if(project)document.title=project[1]+' · 赵天瑞作品集';
 if (currentAlbum || project) {
   function exitDetail(event) {
     if (event.key !== 'Escape' || event.repeat || event.defaultPrevented) return;
