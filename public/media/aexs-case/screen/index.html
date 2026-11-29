@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AEXS 胸包屏幕交互原型</title>
+    <script type="module" crossorigin src="./assets/index-DUZfb_Nt.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-v2qTEQyu.css">
+    <style>
+      html, body { margin: 0; overflow: hidden; }
+      #root > div { position: absolute; inset: 0; padding: 0; min-height: 0; }
+      #root > div > div:first-child { flex: none; transform: scale(var(--device-scale)); }
+      #root > div > div.fixed { display: none; }
+    </style>
+    <script>
+      function fitDevice() {
+        const scale = Math.min(innerWidth / 400, innerHeight / 300);
+        document.documentElement.style.setProperty('--device-scale', scale);
+      }
+      addEventListener('resize', fitDevice);
+      fitDevice();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
+
+
+

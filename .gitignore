@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.env
+.env.*
+public/media/aexs-case/exploded.png
+.local-only/
