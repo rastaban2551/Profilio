@@ -322,3 +322,12 @@ html[data-section="home"] .pageDial,.xInFlight .pageDial,.xInFlight .topSignal{v
 .workEmotion,.casePage .caseEmotion{color:var(--a)}.casePage .caseEmotion{font-size:clamp(20px,2vw,32px)}.casePage .emotionThought{max-width:52em;line-height:1.8;margin:10px 0 26px}.project .emotionPreview{display:none;color:#fff;margin:8px 0 0;line-height:1.45}.project:is(:hover,:focus-visible) .emotionPreview{display:block}.project:is(:hover,:focus-visible) div{background:linear-gradient(transparent,#030709 48%)}@media(hover:none){.project .emotionPreview{display:block}.project div{background:linear-gradient(transparent,#030709 48%)}}
 
 #home .movingXs .xLight{filter:drop-shadow(0 0 2px #50e9fa) drop-shadow(0 0 5px #00c5db99)}
+
+@keyframes cardNameGlow {
+  0%, 100% { text-shadow: 0 0 3px #02e3ff45; }
+  50% { text-shadow: 0 0 5px #02e3ffcc, 0 0 14px #02e3ff80; }
+}
+.gameGallery .cardName { animation: cardNameGlow 2.8s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .gameGallery .cardName { animation: none; text-shadow: 0 0 5px #02e3ff80; }
+}

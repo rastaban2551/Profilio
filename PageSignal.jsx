@@ -36,8 +36,12 @@ export default function PageSignal({projectIndex}){
    el.style.left=Math.max(8,Math.min(innerWidth-el.offsetWidth-8,(e.clientX||box.left)+14))+'px';
    el.style.top=Math.max(8,Math.min(innerHeight-el.offsetHeight-8,(e.clientY||box.top)-el.offsetHeight-12))+'px';
  }
+ function hintEvents(title){
+   const show=e=>showHint(e,title);
+   return {onPointerEnter:show,onPointerMove:show,onPointerLeave:hideHint,onFocus:show,onBlur:hideHint};
+ }
  function hideHint(){hint.current?.classList.remove('shown')}
  function spin(){hideHint();if(!matchMedia('(prefers-reduced-motion: reduce)').matches)dial.current.animate([{transform:'rotate(0)'},{transform:'rotate(360deg)'}],{duration:390,easing:'ease-out'})}
- return <>{!projectIndex&&<a className="signal topSignal" href="#home" aria-label="回到首页">{[0,1].map(i=><svg aria-hidden="true" key={i} viewBox="0 0 64 64"><path d={arms.join(' ')} fill="none" stroke="currentColor" strokeWidth="8" strokeLinecap="round"/></svg>)}</a>}
- {!projectIndex&&<><div aria-hidden={page==='home'} inert={page==='home'?true:undefined} className={'pageDial '+(page==='contact'?'ending':'')}><svg ref={dial} viewBox="0 0 64 64" aria-label="章节导航">{targets.map(([id,title],i)=><a key={id} href={(projectIndex?'/':'')+'#'+id} aria-label={title} className={visited.includes(id)?'seen':''} onClick={spin} onPointerEnter={e=>showHint(e,title)} onPointerMove={e=>showHint(e,title)} onPointerLeave={hideHint} onFocus={e=>showHint(e,title)} onBlur={hideHint}><path d={arms[i]} stroke="transparent" strokeWidth="22"/><path className="litArm" d={arms[i]} strokeWidth="8" strokeLinecap="round"/></a>)}</svg></div><span className="cardHint dialHint" aria-hidden="true" ref={hint}/></>}<i className="sweepCaret" ref={beam} aria-hidden="true"/></>
+ return <>{!projectIndex&&<a className="signal topSignal" href="#home" aria-label="回到主页" {...hintEvents("回到主页")} onClick={hideHint}>{[0,1].map(i=><svg aria-hidden="true" key={i} viewBox="0 0 64 64"><path d={arms.join(' ')} fill="none" stroke="currentColor" strokeWidth="8" strokeLinecap="round"/></svg>)}</a>}
+ {!projectIndex&&<><div aria-hidden={page==='home'} inert={page==='home'?true:undefined} className={'pageDial '+(page==='contact'?'ending':'')}><svg ref={dial} viewBox="0 0 64 64" aria-label="章节导航">{targets.map(([id,title],i)=><a key={id} href={(projectIndex?'/':'')+'#'+id} aria-label={title} className={visited.includes(id)?'seen':''} onClick={spin} {...hintEvents(title)}><path d={arms[i]} stroke="transparent" strokeWidth="22"/><path className="litArm" d={arms[i]} strokeWidth="8" strokeLinecap="round"/></a>)}</svg></div><span className="cardHint dialHint" aria-hidden="true" ref={hint}/></>}<i className="sweepCaret" ref={beam} aria-hidden="true"/></>
 }
