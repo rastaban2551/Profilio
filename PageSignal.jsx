@@ -1,3 +1,5 @@
+/** @jsx localizedElement */
+import {localizedElement, translate} from './locale.js';
 import React,{useEffect,useRef,useState} from 'react';
 const targets=[['about','个人经历'],['works','精选项目'],['games','游戏理解'],['skills','能力优势']];
 const arms=['M8 8L23 23','M56 8L41 23','M56 56L41 41','M8 56L23 41'];
@@ -32,7 +34,7 @@ export default function PageSignal({projectIndex}){
  },[]);
  function showHint(e,title){
    const box=e.currentTarget.getBoundingClientRect(),el=hint.current;
-   el.textContent=title;el.classList.add('shown');
+   el.textContent=translate(title);el.classList.add('shown');
    el.style.left=Math.max(8,Math.min(innerWidth-el.offsetWidth-8,(e.clientX||box.left)+14))+'px';
    el.style.top=Math.max(8,Math.min(innerHeight-el.offsetHeight-8,(e.clientY||box.top)-el.offsetHeight-12))+'px';
  }

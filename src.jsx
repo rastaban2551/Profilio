@@ -1,3 +1,5 @@
+/** @jsx localizedElement */
+import {localizedElement, LanguageButton} from './locale.js';
 import {emotions} from './emotions.js';
 import {AlbumPage,currentAlbum} from './Albums.jsx';
 import React from 'react';
@@ -22,12 +24,12 @@ const works=[
 const nav=[['about','个人经历'],['works','精选项目'],['games','游戏理解'],['skills','能力优势']];
 function Heading({en,children}){return <div className="heading"><small>{en}</small><h2>{children}</h2></div>}
 function App(){usePageMotion();return <>
-<header><div className="bar"><nav>{nav.map(([id,n])=><a key={id} href={'#'+id}>{n}</a>)}</nav><a className="contactBtn" href="#contact">联系我</a></div></header>
-<main><section id="home" className="hero"><Terrain/><HeroTitle/><nav className="homeNav" aria-label="首页导航">{[...nav,['contact','联系我']].map(([id,label])=><a key={id} href={'#'+id}>{label}</a>)}</nav></section>
+<header><div className="bar"><nav>{nav.map(([id,n])=><a key={id} href={'#'+id}>{n}</a>)}</nav><LanguageButton/><a className="contactBtn" href="#contact">联系我</a></div></header>
+<main><section id="home" className="hero"><Terrain/><HeroTitle/><nav className="homeNav" aria-label="首页导航">{[...nav,['contact','联系我']].map(([id,label])=><a key={id} href={'#'+id}>{label}</a>)}<LanguageButton/></nav></section>
 <section id="about" className="wrap about"><i className="pageRail" aria-hidden="true"/><div className="photo"><img loading="lazy" decoding="async" src={media+'profile-duo.webp'} alt="合影，左侧为赵天瑞"/><ProfileNote/></div><article><Heading en="Profile">个人经历</Heading><h3>你好，这是赵天瑞，学习工业设计。</h3><p>我认为设计建立在共情之上，希望做有情绪的设计。</p><p>常在世界各地旅游、涉猎广泛，对艺术审美有独特见解，擅长调查研究，见微知著，能够将想法合理落地，推进团队高效协作，同时拥有较强的个人能力。</p><p>仍在努力尝试理解人类的感情。</p><p>生于5月1日，与《明日方舟》完美对轴。</p><dl><dt>2023 — 2027 预计</dt><dd>浙江工业大学 · 工业设计本科</dd><dt>2025.04 — 09</dt><dd>日本千叶大学 · 交换学习</dd></dl><div className="stats"><strong>15+ <em>设计项目</em></strong><strong>04 <em>精选案例</em></strong></div><a href="mailto:2312066041@qq.com">2312066041@qq.com</a>　<a href={media+'resume.pdf'}>查看简历</a></article></section>
 <section id="works" className="wrap"><i className="pageRail" aria-hidden="true"/><Heading en="Selected work">精选项目</Heading><div className="works">{works.map((w,i)=><a key={w[0]} className={'project p'+i} href={'/projects/'+w[0]}><img loading="lazy" src={projectCovers[w[0]] ?? media+w[0]+'.webp'} alt={w[2]}/><div><small>{w[3]}</small><h3>{w[1]}</h3><p>{w[2]} · <span className="workEmotion">{emotions[w[0]].label}</span></p><p className="emotionPreview">{emotions[w[0]].preview}</p></div></a>)}</div></section>
 <Games Heading={Heading}/><Strengths Heading={Heading}/>
-<section id="contact" className="closing"><div className="wrap"><small>Contact</small><h2>联系我<span className="contactDot">.</span></h2><a className="email" href="mailto:2312066041@qq.com">2312066041@qq.com</a><p><a href="tel:19560487274">195 6048 7274</a></p><footer>赵天瑞 · 交互与概念设计<a href="#home">回到顶部</a></footer></div></section></main>
+<section id="contact" className="closing"><div className="wrap"><small>Contact</small><h2>{document.documentElement.lang==='en'?'Contact me':'联系我'}<span className="contactDot">.</span></h2><a className="email" href="mailto:2312066041@qq.com">2312066041@qq.com</a><p><a href="tel:19560487274">195 6048 7274</a></p><footer>赵天瑞 · 交互与概念设计<a href="#home">回到顶部</a></footer></div></section></main>
 </>}
 const project=works.find(w=>location.pathname.replace(/\/$/,'')==='/projects/'+w[0]);
 if (currentAlbum || project) {

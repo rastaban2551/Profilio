@@ -1,3 +1,5 @@
+/** @jsx localizedElement */
+import {localizedElement} from './locale.js';
 import React,{useState} from 'react';
 
 const folder='/media/guidian/';

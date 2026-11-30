@@ -1,3 +1,5 @@
+/** @jsx localizedElement */
+import {localizedElement} from './locale.js';
 import React from 'react';
 import './observer.css';
 

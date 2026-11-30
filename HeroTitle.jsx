@@ -1,3 +1,5 @@
+/** @jsx localizedElement */
+import {localizedElement, translate} from './locale.js';
 import React, {useEffect, useRef} from 'react';
 
 export default function HeroTitle() {
@@ -83,7 +85,7 @@ export default function HeroTitle() {
         }
         if(!alive()) return;
         const signature = [];
-        for (const [row,line] of ['TIANRUI','ZHAO','概念设计/交互设计'].entries()) {
+        for (const [row,line] of ['TIANRUI','ZHAO',translate('概念设计/交互设计')].entries()) {
           signature.push(...await type(line,row-2));
           if(!alive()) return;
         }

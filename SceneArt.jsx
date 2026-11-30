@@ -1,3 +1,5 @@
+/** @jsx localizedElement */
+import {localizedElement} from './locale.js';
 import React,{useEffect,useRef} from 'react';
 
 // Focal regions are measured on the supplied screenshots, in image coordinates.

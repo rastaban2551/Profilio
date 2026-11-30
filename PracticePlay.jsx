@@ -1,3 +1,5 @@
+/** @jsx localizedElement */
+import {localizedElement} from './locale.js';
 import {AlbumCovers} from './Albums.jsx';
 import SceneArt from './SceneArt.jsx';
 import React,{useEffect,useRef,useState} from 'react';

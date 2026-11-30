@@ -1,3 +1,5 @@
+/** @jsx localizedElement */
+import {localizedElement} from './locale.js';
 import React, {useEffect, useRef} from 'react';
 
 export default function ProfileNote() {

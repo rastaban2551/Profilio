@@ -331,3 +331,20 @@ html[data-section="home"] .pageDial,.xInFlight .pageDial,.xInFlight .topSignal{v
 @media (prefers-reduced-motion: reduce) {
   .gameGallery .cardName { animation: none; text-shadow: 0 0 5px #02e3ff80; }
 }
+
+.languageButton{border:0;background:transparent;color:inherit;font:inherit;font-size:.82rem;letter-spacing:.04em;padding:.4em;cursor:pointer}
+.languageButton:hover,.languageButton:focus-visible{color:var(--a)}
+.albumNav{display:flex;align-items:center;justify-content:flex-end;gap:1rem}
+.albumNav .albumReturn{margin:0}
+html[lang=en] .heading small{display:none}
+html[lang=en] .casePage p,html[lang=en] .about p{line-height:1.55}
+@media(max-width:700px){.bar{flex-wrap:wrap}.bar nav{min-width:0;flex-wrap:wrap}.bar .languageButton{font-size:.68rem}}
+.languageControl{position:relative;font-size:.82rem;letter-spacing:.04em;color:inherit}
+.languageControl summary{padding:.5em;cursor:pointer;list-style:none}
+.languageControl summary::-webkit-details-marker{display:none}
+.languageControl summary:is(:hover,:focus-visible),.languageControl[open] summary{color:var(--a)}
+.languageOptions{position:absolute;right:0;top:100%;z-index:33;min-width:7rem;padding:4px 0;background:#07191d;color:var(--a);border-left:3px solid var(--a);font-size:13px}
+.homeNav .languageOptions{top:auto;bottom:100%}
+.languageOptions button{display:block;width:100%;padding:6px 10px;text-align:left;background:transparent;color:inherit;border:0}
+.languageOptions button:is(:hover,:focus-visible,[aria-pressed=true]){background:#113038;color:white}
+html[lang=ja] .casePage p{line-height:1.75}

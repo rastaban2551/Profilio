@@ -1,3 +1,5 @@
+/** @jsx localizedElement */
+import {localizedElement} from './locale.js';
 import React,{useRef,useState} from 'react';
 import ParticleHero from './ParticleHero.jsx';
 

@@ -1,3 +1,5 @@
+/** @jsx localizedElement */
+import {localizedElement, LanguageButton} from './locale.js';
 import React,{useEffect,useRef,useState} from 'react';
 import albums from './albums.json';
 import './albums.css';
@@ -51,7 +53,7 @@ export function AlbumPage({album}){
  const [photos]=useState(()=>selectPhotos(album)),[selected,setSelected]=useState(null),dialog=useRef(null);
  const named=['展会','音乐'].includes(album.name);
  function label(p){return album.name === '展会' ? (p.group || album.name) : (p.caption ?? p.name)}
- return <main className="albumPage wrap"><a className="albumReturn" href="/#skills">返回能力优势</a><h1>{album.name}</h1><div className="photoFloor" style={{"--columns": Math.min(5, Math.max(1, Math.ceil(photos.length / 2)))}}>{photos.map((p,i)=><button key={p.id} aria-label={'放大 '+(named?label(p):album.name+'照片 '+(i+1))} style={{'--angle':((i*17+3)%21-10)+'deg','--offset':((i*19)%28-10)+'px','--delay':Math.min(i*35,520)+'ms'}} onClick={()=>{setSelected(p);dialog.current.showModal()}}><img loading={i<5?"eager":"lazy"} decoding="async" src={image(album,p,480)} alt=""/>{named&&<span>{label(p)}</span>}</button>)}</div>
+ return <main className="albumPage wrap"><nav className="albumNav"><LanguageButton/><a className="albumReturn" href="/#skills">返回能力优势</a></nav><h1>{album.name}</h1><div className="photoFloor" style={{"--columns": Math.min(5, Math.max(1, Math.ceil(photos.length / 2)))}}>{photos.map((p,i)=><button key={p.id} aria-label={'放大 '+(named?label(p):album.name+'照片 '+(i+1))} style={{'--angle':((i*17+3)%21-10)+'deg','--offset':((i*19)%28-10)+'px','--delay':Math.min(i*35,520)+'ms'}} onClick={()=>{setSelected(p);dialog.current.showModal()}}><img loading={i<5?"eager":"lazy"} decoding="async" src={image(album,p,480)} alt=""/>{named&&<span>{label(p)}</span>}</button>)}</div>
  <dialog ref={dialog} className="albumLightbox" aria-label="照片大图" onClick={e=>{if(e.target===dialog.current)dialog.current.close()}}><button autoFocus onClick={()=>dialog.current.close()}>关闭 ×</button>{selected&&<figure><img src={image(album,selected,1800)} alt={label(selected)}/>{named&&<figcaption>{label(selected)}</figcaption>}</figure>}</dialog></main>
 }
 

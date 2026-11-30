@@ -1,3 +1,5 @@
+/** @jsx localizedElement */
+import {localizedElement, translate} from './locale.js';
 import {contourMap} from './contourMap.js';
 import React,{useEffect,useRef,useState} from 'react';
 import {createPortal} from 'react-dom';
@@ -68,7 +70,7 @@ export default function Terrain(){
     function layout(){
       const rect=el.getBoundingClientRect(),t=title.getBoundingClientRect(),s=getComputedStyle(title);
       const fontSize=parseFloat(s.fontSize);pen.font=s.fontWeight+' '+s.fontSize+' '+s.fontFamily;
-      const width=Math.max(...['EMOTION.','TIANRUI','概念设计/交互设计'].map(v=>pen.measureText(v).width));
+      const width=Math.max(...['EMOTION.','TIANRUI',translate('概念设计/交互设计')].map(v=>pen.measureText(v).width));
       bounds={w:rect.width,h:rect.height,right:Math.max(t.left+width,...[...nav.children].map(a=>a.getBoundingClientRect().right))-rect.left+12,top:t.top-rect.top-2*fontSize-12};
       map.resize(bounds.w,bounds.h);
       const room=Math.min(bounds.w,bounds.h,Math.max(bounds.top,bounds.w-bounds.right));

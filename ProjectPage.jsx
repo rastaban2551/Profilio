@@ -1,3 +1,5 @@
+/** @jsx localizedElement */
+import {localizedElement, LanguageButton} from './locale.js';
 import {emotions} from './emotions.js';
 import GuidianCase from './GuidianCase.jsx';
 import ObserverAtlas from './ObserverAtlas.jsx';
@@ -16,7 +18,7 @@ const studies={
 export default function ProjectPage({work,next}){
   const [id,title,subtitle,type,question,summary,methods]=work;
   const [heading,body,image,alt]=studies[id] ?? [];
-  return <><header><div className="bar"><a href="/#works">返回精选项目</a><a className="contactBtn" href="/#contact">联系我</a></div></header>
+  return <><header><div className="bar"><a href="/#works">返回精选项目</a><LanguageButton/><a className="contactBtn" href="/#contact">联系我</a></div></header>
     <main className="casePage wrap"><small>{type}</small><h1 className={id==='station'?'guidianTitle':undefined}>{id==='station'&&<img src="/media/guidian/GUIDIAN.svg" alt=""/>}{id==='package'?<img className="shuangTitleLogo" src="/media/shuang/title.svg" alt={title}/>:title}</h1><h2 className="caseEmotion">{emotions[id].label}</h2><p className="emotionThought">{emotions[id].thought}</p><h2>{subtitle}</h2>
     {id==='game-design'?<>
       <p className="aexsIntro">机关用一座<strong>模拟城市</strong>预测未来，再依照预测干预现实。你扮演一名接入时失忆的观测师，借助观测锚点 R 驾驶城中的机体。每次存档，你都在<strong>向机关提交观测记录</strong>。当观测重新开始，角色已经忘记上一轮发生的事，你却仍能在键盘上<strong>敲出自己记住的隐藏指令</strong>。</p>
